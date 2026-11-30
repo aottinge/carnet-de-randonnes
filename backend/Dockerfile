@@ -10,5 +10,7 @@ COPY . .
 
 EXPOSE 8000
 
-# Au démarrage : application des migrations, puis lancement de l'API avec rechargement à chaud
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"]
+# Au démarrage : application des migrations, puis lancement de l'API.
+# Le port est fourni par l'hébergeur (variable PORT, ex. Render), 8000 par défaut.
+# En développement, docker-compose.yml surcharge cette commande pour ajouter --reload.
+CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

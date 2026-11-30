@@ -1,6 +1,7 @@
 """Point d'entrée de l'API FastAPI du carnet de randonnées."""
 
 from fastapi import Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
@@ -15,6 +16,15 @@ app = FastAPI(
         "sur l'altitude lissée (moyenne glissante sur 50 m puis seuil d'hystérésis de 3 m)."
     ),
     version="0.1.0",
+)
+
+# Le front déployé sur GitHub Pages est sur un autre domaine que l'API :
+# il faut l'autoriser explicitement (CORS). En local, le proxy Vite suffit.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://aottinge.github.io", "http://localhost:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 app.include_router(randonnees.router)
