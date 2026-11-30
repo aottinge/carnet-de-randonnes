@@ -1,0 +1,41 @@
+/* Styles globaux et variables de couleur */
+:root {
+  --sapin: #24533d;
+  --sapin-clair: #2f6b4f;
+  --lac: #2b6cb0;
+  --fond: #f5f6f2;
+  --carte: #ffffff;
+  --texte: #1f2a24;
+  --texte-doux: #5d6b63;
+  --bordure: #dde3dc;
+  --danger: #b42318;
+  --rayon: 10px;
+  color: var(--texte);
+  background: var(--fond);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+body { margin: 0; }
+h1 { font-size: 1.6rem; margin: 0 0 1rem; }
+h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
+a { color: var(--sapin-clair); }
+.panneau {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1.25rem;
+}
+.bouton {
+  font: inherit;
+  border: 1px solid var(--bordure);
+  background: #fff;
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+}
+.bouton:hover { border-color: var(--sapin-clair); }
+.bouton.principal { background: var(--sapin-clair); border-color: var(--sapin-clair); color: #fff; }
+.bouton.danger { color: var(--danger); }
+.bouton.danger:hover { border-color: var(--danger); }
+.message-erreur { color: var(--danger); }
+.texte-doux { color: var(--texte-doux); }
