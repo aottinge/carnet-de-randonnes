@@ -5,6 +5,11 @@ avec leurs statistiques : distance, dénivelé, durée, altitude et profil altim
 
 Projet réalisé dans le cadre de mon portfolio (BUT Informatique, S5).
 
+**🌐 Démo en ligne : <https://aottinge.github.io/carnet-de-randonnes/#/>**
+
+> Le front est hébergé sur GitHub Pages, l'API sur Render et la base sur Supabase.
+> L'API gratuite se met en veille : le premier chargement peut prendre une cinquantaine de secondes.
+
 > ⚠️ **Données de démonstration** : les fichiers du dossier [`donnees-demo/`](donnees-demo/)
 > (autour des lacs de Gérardmer, Longemer et Retournemer) sont **fictifs**. Ce sont des boucles
 > approximatives générées par un script : elles ne suivent pas les sentiers réels et ne doivent
@@ -33,7 +38,7 @@ Projet réalisé dans le cadre de mon portfolio (BUT Informatique, S5).
 Prérequis : [Docker](https://docs.docker.com/get-docker/) avec Docker Compose.
 
 ```bash
-git clone <url-du-depot> carnet-randos
+git clone https://github.com/aottinge/carnet-de-randonnes.git carnet-randos
 cd carnet-randos
 docker compose up
 ```
@@ -164,7 +169,8 @@ Ce sont des fonctions pures, sans base ni FastAPI, couvertes par pytest sur des 
   qui déplace un marqueur. Aucun appel réseau n'est nécessaire.
 - Les objets Leaflet et Chart.js ne sont **pas rendus réactifs** : les proxys de Vue perturbent
   leur fonctionnement interne.
-- **Proxy Vite** : `/api` est redirigé vers le backend, donc pas de configuration CORS.
+- **Proxy Vite** : en local, `/api` est redirigé vers le backend. En production, le front appelle
+  l'API Render via `VITE_API_URL`, autorisée par CORS.
 
 ### Docker
 
