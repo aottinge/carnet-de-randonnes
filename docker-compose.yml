@@ -1,0 +1,56 @@
+# Carnet de randonnées des Vosges — environnement de développement complet.
+# Lancement : docker compose up
+#   - Front    : http://localhost:5173
+#   - API      : http://localhost:8000  (Swagger : http://localhost:8000/docs)
+#   - Base     : localhost:5433 (utilisateur/mot de passe : randos/randos)
+
+services:
+  db:
+    # Image PostGIS multi-architecture (amd64 + arm64, donc compatible Mac Apple Silicon).
+    # Elle est construite à partir des mêmes sources que l'image officielle postgis/postgis,
+    # qui n'est publiée que pour amd64.
+    image: imresamu/postgis:17-3.5
+    environment:
+      POSTGRES_USER: randos
+      POSTGRES_PASSWORD: randos
+      POSTGRES_DB: randos
+    ports:
+      # Port 5433 côté hôte pour ne pas entrer en conflit avec un PostgreSQL local
+      - "5433:5432"
+    volumes:
+      - donnees-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U randos -d randos"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://randos:randos@db:5432/randos
+    ports:
+      - "8000:8000"
+    volumes:
+      # Montage du code pour le rechargement à chaud (uvicorn --reload)
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      # Adresse du backend vue depuis le conteneur du front (utilisée par le proxy Vite)
+      API_URL: http://backend:8000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      # Volume anonyme : les node_modules du conteneur (Linux) ne sont pas écrasés par ceux de l'hôte
+      - /app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  donnees-postgres:
