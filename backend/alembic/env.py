@@ -12,7 +12,8 @@ import app.models  # noqa: F401  (import nécessaire pour que les modèles soien
 config = context.config
 # Les tests peuvent fournir leur propre URL (base de test) ; sinon on prend celle de la configuration
 if not config.get_main_option("sqlalchemy.url"):
-    config.set_main_option("sqlalchemy.url", reglages.database_url)
+    # Les « % » (caractères encodés du mot de passe) sont doublés : configparser les interpréterait sinon
+    config.set_main_option("sqlalchemy.url", reglages.database_url.replace("%", "%%"))
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
