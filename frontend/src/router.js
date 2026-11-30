@@ -1,9 +1,11 @@
 // Routes de l'application
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router'
 import AccueilView from './views/AccueilView.vue'
 
 export default createRouter({
-  history: createWebHistory(),
+  // Mode « hash » (URL en /#/...) : GitHub Pages ne sait pas rediriger les routes
+  // vers index.html, un rechargement sur /randonnees/3 donnerait sinon une 404.
+  history: createWebHashHistory(),
   routes: [
     { path: '/', name: 'accueil', component: AccueilView },
     // Les autres pages sont chargées à la demande (Leaflet et Chart.js n'alourdissent pas l'accueil)

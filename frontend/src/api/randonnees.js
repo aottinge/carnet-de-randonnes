@@ -1,6 +1,8 @@
 // Client HTTP de l'API : tous les appels réseau du front passent par ce module.
 
-const BASE = '/api/randonnees'
+// En local, VITE_API_URL est vide : les appels passent par le proxy Vite.
+// En production (GitHub Pages), elle contient l'adresse de l'API hébergée sur Render.
+const BASE = `${import.meta.env.VITE_API_URL ?? ''}/api/randonnees`
 
 /** Erreur renvoyée par l'API, avec son code HTTP et le message « detail » de FastAPI. */
 export class ErreurApi extends Error {
